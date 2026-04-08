@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Flood Risk</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f9fc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .form-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        .form-label {
+            font-weight: 500;
+            color: #345;
+        }
+        .form-select, .form-control {
+            border-radius: 8px;
+            padding: 10px 15px;
+            border: 1px solid #dde;
+        }
+        .btn-primary {
+            background-color: #0066cc;
+            border-color: #0066cc;
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 30px;
+        }
+        .btn-primary:hover {
+            background-color: #0055aa;
+            border-color: #0055aa;
+        }
+        .btn-outline-secondary {
+            border-color: #ccd;
+            color: #667;
+            font-weight: 500;
+            border-radius: 30px;
+        }
+        .header-section {
+            background: linear-gradient(135deg, #1a75ff, #00c6ff);
+            color: white;
+            padding: 2rem 0;
+            border-radius: 0 0 25px 25px;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #2a6fb5;">
+        <div class="container">
+            <!-- Brand Logo -->
+            <a class="navbar-brand" href="/">Flood Risk System</a>
+    
+            <!-- Toggler Button for Mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+    
+            <!-- Navbar Content -->
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('predict') }}">Predict</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Analysis</a>
+                    </li>
+                </ul>
+    
+                <!-- User Info -->
+                <div class="d-flex align-items-center">
+                    <a href="{{ url_for('logout') }}" class="btn btn-sm btn-light ms-3">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="header-section">
+        <div class="container">
+            <h1 class="text-center mb-3">Flood Risk Prediction</h1>
+            <p class="text-center lead">Enter the parameters below to predict flood crisis level</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-card">
+                    <form action="{{ url_for('predict') }}" method="post">
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label for="monsoonIntensity" class="form-label">Monsoon Intensity</label>
+                                <select class="form-select" id="monsoonIntensity" name="monsoonIntensity" required>
+                                    <option value="" selected disabled>Select intensity</option>
+                                    <option value="Low">Low</option>
+                                    <option value="Low-Medium">Low-Medium</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Medium-High">Medium-High</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="deforestation" class="form-label">Deforestation</label>
+                                <select class="form-select" id="deforestation" name="deforestation" required>
+                                    <option value="" selected disabled>Select level</option>
+                                    <option value="Low">Low</option>
+                                    <option value="Low-Medium">Low-Medium</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Medium-High">Medium-High</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label for="climateChange" class="form-label">Climate Change (0-1)</label>
+                                <input type="number" class="form-control" id="climateChange" name="climateChange" min="0" max="1" step="0.01" placeholder="Enter value between 0-1" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="urbanization" class="form-label">Urbanization</label>
+                                <select class="form-select" id="urbanization" name="urbanization" required>
+                                    <option value="" selected disabled>Select value</option>
+                                    <option value="0">0 (Low)</option>
+                                    <option value="1">1 (High)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label for="damsQuality" class="form-label">Dams Quality (1-9)</label>
+                                <select class="form-select" id="damsQuality" name="damsQuality" required>
+                                    <option value="" selected disabled>Select quality</option>
+                                    <option value="1">1 (Very Poor)</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5 (Average)</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9 (Excellent)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="drainageSystems" class="form-label">Drainage Systems (1-10)</label>
+                                <select class="form-select" id="drainageSystems" name="drainageSystems" required>
+                                    <option value="" selected disabled>Select rating</option>
+                                    <option value="1">1 (Very Poor)</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5 (Average)</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10 (Excellent)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label for="coastalVulnerability" class="form-label">Coastal Vulnerability (1-10)</label>
+                                <select class="form-select" id="coastalVulnerability" name="coastalVulnerability" required>
+                                    <option value="" selected disabled>Select level</option>
+                                    <option value="1">1 (Very Low)</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5 (Medium)</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10 (Very High)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="landslides" class="form-label">Landslides Risk (1-8)</label>
+                                <select class="form-select" id="landslides" name="landslides" required>
+                                    <option value="" selected disabled>Select risk</option>
+                                    <option value="1">1 (Very Low)</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4 (Medium)</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8 (Very High)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label for="populationScore" class="form-label">Population Score (1-10)</label>
+                                <select class="form-select" id="populationScore" name="populationScore" required>
+                                    <option value="" selected disabled>Select score</option>
+                                    <option value="1">1 (Very Low)</option>
+                                    <option value="2">2 </option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5 (Medium)</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10 (Very High)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="wetlandLoss" class="form-label">Wetland Loss (1-10)</label>
+                                <select class="form-select" id="wetlandLoss" name="wetlandLoss" required>
+                                    <option value="" selected disabled>Select level</option>
+                                    <option value="1">1 (Very Low)</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5 (Medium)</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10 (Very High)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="infrastructureQuality" class="form-label">Infrastructure Quality (2.0-8.5)</label>
+                            <select class="form-select" id="infrastructureQuality" name="infrastructureQuality" required>
+                                <option value="" selected disabled>Select quality</option>
+                                <option value="2.0">2.0</option>
+                                <option value="2.5">2.5</option>
+                                <option value="3.0">3.0</option>
+                                <option value="3.5">3.5</option>
+                                <option value="4.0">4.0</option>
+                                <option value="4.5">4.5</option>
+                                <option value="5.0">5.0</option>
+                                <option value="5.5">5.5</option>
+                                <option value="6.0">6.0</option>
+                                <option value="6.5">6.5</option>
+                                <option value="7.0">7.0</option>
+                                <option value="7.5">7.5</option>
+                                <option value="8.0">8.0</option>
+                                <option value="8.5">8.5</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="{{ url_for('land') }}" class="btn btn-outline-secondary me-md-2">Back to Home</a>
+                            <button type="submit" class="btn btn-primary">Predict Crisis Level</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-4">
+        <div class="container text-center">
+            <p>© 2025 Flood Risk Assessment System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

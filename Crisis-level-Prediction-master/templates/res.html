@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crisis Prediction Model Performance</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.1/chart.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --background-color: #f7f9fc;
+            --text-color: #333;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .chart-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .chart-subtitle {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .chart-container {
+            position: relative;
+            height: 500px;
+            width: 100%;
+        }
+        .model-performance-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 30px;
+        }
+        .model-performance-table th,
+        .model-performance-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .model-performance-table th {
+            background-color: #f1f4f8;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="chart-header">
+                <div>
+                    <h1 class="chart-title">Crisis Prediction Model Performance</h1>
+                    <p class="chart-subtitle">Comparative Analysis of Machine Learning Models</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+            <table class="model-performance-table">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1 Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CatBoost</td>
+                        <td>0.9626</td>
+                        <td>0.9676</td>
+                        <td>0.9512</td>
+                        <td>0.9590</td>
+                    </tr>
+                    <tr>
+                        <td>LightGBM</td>
+                        <td>0.9593</td>
+                        <td>0.9632</td>
+                        <td>0.9493</td>
+                        <td>0.9560</td>
+                    </tr>
+                    <tr>
+                        <td>HistGradientBoosting</td>
+                        <td>0.9545</td>
+                        <td>0.9617</td>
+                        <td>0.9418</td>
+                        <td>0.9513</td>
+                    </tr>
+                    <tr>
+                        <td>GradientBoosting</td>
+                        <td>0.9447</td>
+                        <td>0.9588</td>
+                        <td>0.9170</td>
+                        <td>0.9358</td>
+                    </tr>
+                    <tr>
+                        <td>AdaBoost</td>
+                        <td>0.8130</td>
+                        <td>0.8808</td>
+                        <td>0.7176</td>
+                        <td>0.7683</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        
+        const models = ['CatBoost', 'LightGBM', 'HistGradientBoosting', 'GradientBoosting', 'AdaBoost'];
+        
+        const data = {
+            labels: models,
+            datasets: [
+                {
+                    label: 'Accuracy',
+                    data: [0.9626, 0.9593, 0.9545, 0.9447, 0.8130],
+                    backgroundColor: 'rgba(44, 62, 80, 0.6)',
+                    borderColor: 'rgba(44, 62, 80, 1)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Precision (Macro)',
+                    data: [0.9676, 0.9632, 0.9617, 0.9588, 0.8808],
+                    backgroundColor: 'rgba(52, 152, 219, 0.6)',
+                    borderColor: 'rgba(52, 152, 219, 1)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Recall (Macro)',
+                    data: [0.9512, 0.9493, 0.9418, 0.9170, 0.7176],
+                    backgroundColor: 'rgba(46, 204, 113, 0.6)',
+                    borderColor: 'rgba(46, 204, 113, 1)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'F1 Score (Macro)',
+                    data: [0.9590, 0.9560, 0.9513, 0.9358, 0.7683],
+                    backgroundColor: 'rgba(241, 196, 15, 0.6)',
+                    borderColor: 'rgba(241, 196, 15, 1)',
+                    borderWidth: 1
+                }
+            ]
+        };
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: false
+                    },
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true,
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Machine Learning Models',
+                            color: 'var(--primary-color)',
+                            font: {
+                                weight: 'bold'
+                            }
+                        },
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        max: 1,
+                        title: {
+                            display: true,
+                            text: 'Performance Score',
+                            color: 'var(--primary-color)',
+                            font: {
+                                weight: 'bold'
+                            }
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return value.toFixed(2);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

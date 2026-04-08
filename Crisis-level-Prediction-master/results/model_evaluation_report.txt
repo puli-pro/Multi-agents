@@ -1,0 +1,182 @@
+FLOOD CRISIS PREDICTION MODEL EVALUATION
+======================================
+
+OVERALL METRICS COMPARISON
+--------------------------
+               Model  Accuracy  Precision (Macro)  Recall (Macro)  F1 Score (Macro)
+            CatBoost  0.962602           0.967626        0.951191          0.959045
+            LightGBM  0.959350           0.963243        0.949324          0.956041
+HistGradientBoosting  0.954472           0.961671        0.941771          0.951263
+    GradientBoosting  0.944715           0.958762        0.916972          0.935840
+            AdaBoost  0.813008           0.880757        0.717561          0.768343
+
+MODEL: GradientBoosting
+-----------------------
+Accuracy: 0.9447
+Precision (Macro): 0.9588
+Recall (Macro): 0.9170
+F1 Score (Macro): 0.9358
+
+Classification Report:
+  Class 'High':
+    Precision: 0.9732
+    Recall: 0.9177
+    F1-Score: 0.9446
+    Support: 158.0
+
+  Class 'Low':
+    Precision: 0.9770
+    Recall: 0.8500
+    F1-Score: 0.9091
+    Support: 100.0
+
+  Class 'Medium':
+    Precision: 0.9261
+    Recall: 0.9832
+    F1-Score: 0.9538
+    Support: 357.0
+
+  Macro Average:
+    Precision: 0.9588
+    Recall: 0.9170
+    F1-Score: 0.9358
+
+
+==================================================
+
+MODEL: AdaBoost
+---------------
+Accuracy: 0.8130
+Precision (Macro): 0.8808
+Recall (Macro): 0.7176
+F1 Score (Macro): 0.7683
+
+Classification Report:
+  Class 'High':
+    Precision: 0.8879
+    Recall: 0.6519
+    F1-Score: 0.7518
+    Support: 158.0
+
+  Class 'Low':
+    Precision: 0.9818
+    Recall: 0.5400
+    F1-Score: 0.6968
+    Support: 100.0
+
+  Class 'Medium':
+    Precision: 0.7725
+    Recall: 0.9608
+    F1-Score: 0.8564
+    Support: 357.0
+
+  Macro Average:
+    Precision: 0.8808
+    Recall: 0.7176
+    F1-Score: 0.7683
+
+
+==================================================
+
+MODEL: HistGradientBoosting
+---------------------------
+Accuracy: 0.9545
+Precision (Macro): 0.9617
+Recall (Macro): 0.9418
+F1 Score (Macro): 0.9513
+
+Classification Report:
+  Class 'High':
+    Precision: 0.9603
+    Recall: 0.9177
+    F1-Score: 0.9385
+    Support: 158.0
+
+  Class 'Low':
+    Precision: 0.9789
+    Recall: 0.9300
+    F1-Score: 0.9538
+    Support: 100.0
+
+  Class 'Medium':
+    Precision: 0.9458
+    Recall: 0.9776
+    F1-Score: 0.9614
+    Support: 357.0
+
+  Macro Average:
+    Precision: 0.9617
+    Recall: 0.9418
+    F1-Score: 0.9513
+
+
+==================================================
+
+MODEL: LightGBM
+---------------
+Accuracy: 0.9593
+Precision (Macro): 0.9632
+Recall (Macro): 0.9493
+F1 Score (Macro): 0.9560
+
+Classification Report:
+  Class 'High':
+    Precision: 0.9671
+    Recall: 0.9304
+    F1-Score: 0.9484
+    Support: 158.0
+
+  Class 'Low':
+    Precision: 0.9691
+    Recall: 0.9400
+    F1-Score: 0.9543
+    Support: 100.0
+
+  Class 'Medium':
+    Precision: 0.9536
+    Recall: 0.9776
+    F1-Score: 0.9654
+    Support: 357.0
+
+  Macro Average:
+    Precision: 0.9632
+    Recall: 0.9493
+    F1-Score: 0.9560
+
+
+==================================================
+
+MODEL: CatBoost
+---------------
+Accuracy: 0.9626
+Precision (Macro): 0.9676
+Recall (Macro): 0.9512
+F1 Score (Macro): 0.9590
+
+Classification Report:
+  Class 'High':
+    Precision: 0.9800
+    Recall: 0.9304
+    F1-Score: 0.9545
+    Support: 158.0
+
+  Class 'Low':
+    Precision: 0.9691
+    Recall: 0.9400
+    F1-Score: 0.9543
+    Support: 100.0
+
+  Class 'Medium':
+    Precision: 0.9538
+    Recall: 0.9832
+    F1-Score: 0.9683
+    Support: 357.0
+
+  Macro Average:
+    Precision: 0.9676
+    Recall: 0.9512
+    F1-Score: 0.9590
+
+
+==================================================
+
